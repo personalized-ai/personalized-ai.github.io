@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="description" content="PAHF: Learning Personalized Agents from Human Feedback">
+  <meta name="keywords" content="PAHF, continual personalization, LLM agents, memory, human feedback">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PAHF</title>
+
+
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+
+  <link rel="stylesheet" href="./static/css/bulma.min.css">
+  <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="./static/css/index.css">
+  <link rel="icon" href="./static/images/robot.png">
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script defer src="./static/js/fontawesome.all.min.js"></script>
+  <script src="./static/js/index.js"></script>
+
+  <style>
+    /* Minimal, consistent polish */
+    .hero.is-tight .hero-body { padding: 2.6rem 1.5rem; }
+    .section { padding: 2.25rem 1.5rem; }
+    .section.alt { background: #fafafa; }
+
+    .pill {
+      display: inline-block;
+      padding: .2rem .55rem;
+      border-radius: 999px;
+      background: #f3f5f7;
+      margin: .18rem .22rem;
+      font-weight: 600;
+      font-size: 0.90rem;
+      color: #2f2f2f;
+      border: 1px solid #e6e8eb;
+    }
+
+    .tight-lead { font-size: 1.18rem; line-height: 1.55; color: #2b2b2b; }
+
+    .figure-card{
+      background:#fff;
+      border:1px solid #eee;
+      border-radius:18px;
+      padding:16px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+    }
+    .figure-card img{ border-radius:12px; }
+    .figcap{ color:#666; font-size:1.0rem; margin-top:.65rem; text-align:center; }
+
+    .card-lite { border: 1px solid #eceef1; box-shadow: 0 2px 10px rgba(0,0,0,0.04); border-radius: 14px; height: 100%; display: flex; flex-direction: column; }
+    .card-lite .card-content { flex: 1; display: flex; flex-direction: column; padding-bottom: 0.75rem; }
+    .publication-links .button { margin: .12rem .18rem; }
+
+    /* Make tables feel less heavy */
+    .table td, .table th { vertical-align: middle; }
+  </style>
+</head>
+
+<body>
+
+<!-- HERO -->
+<section class="hero is-tight">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+
+          <h1 class="title is-1 publication-title">
+            <span style="font-size: 90%;">Learning Personalized Agents from Human Feedback</span>
+          </h1>
+
+          <div class="is-size-5" style="margin-top:.75rem;">
+            <span class="pill">Continual Personalization</span>
+            <span class="pill">Agentic Memory</span>
+          </div>
+
+          <div class="is-size-5 publication-authors" style="margin-top: 1.15rem;">
+            <span class="author-block"><a href="//kaiquliang.github.io">Kaiqu Liang</a><sup>1,2</sup>,</span>
+            <span class="author-block"><a href="https://www.linkedin.com/in/julia-kruk-854155112/">Julia Kruk</a><sup>1</sup>,</span>
+            <span class="author-block"><a href="https://jasonqsy.github.io/">Shengyi Qian</a><sup>1</sup>,</span>
+            <span class="author-block"><a href="https://xianjun-yang.github.io/">Xianjun Yang</a><sup>1</sup>,</span>
+            <span class="author-block"><a href="https://www.linkedin.com/in/shengjie-bi-9a044257/">Shengjie Bi</a><sup>1</sup>,</span>
+            <span class="author-block"><a href="https://www.kevyao.com/">Yuanshun Yao</a><sup>1</sup>,</span>
+            <span class="author-block"><a href="https://www.linkedin.com/in/shaoliang-nie/">Shaoliang Nie</a><sup>1</sup>,</span>
+            <span class="author-block"><a href="https://www.linkedin.com/in/mingyang-zhang/">Mingyang Zhang</a><sup>1</sup>,</span>
+            <span class="author-block"><a href="https://www.linkedin.com/in/lijuanliu-ll/">Lijuan Liu</a><sup>1</sup>,</span>
+            <span class="author-block"><a href="//saferobotics.princeton.edu/jaime">Jaime Fernández Fisac</a><sup>2</sup>,</span>
+            <span class="author-block"><a href="https://www.shuyanzhou.com/">Shuyan Zhou</a><sup>1,3</sup>,</span>
+            <span class="author-block"><a href="https://saghar-hosseini.com/">Saghar Hosseini</a><sup>1</sup></span>
+          </div>
+
+          <div class="is-size-5 publication-authors">
+            <span class="author-block"><sup>1</sup>Meta Superintelligence Labs,</span>
+            <span class="author-block"><sup>2</sup>Princeton University,</span>
+            <span class="author-block"><sup>3</sup>Duke University</span>
+          </div>
+
+          <div class="column has-text-centered" style="margin-top:.6rem;">
+            <div class="publication-links">
+
+              <span class="link-block">
+                <a href="#" class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="fas fa-file-pdf"></i></span>
+                  <span>Paper</span>
+                </a>
+              </span>
+
+              <span class="link-block">
+                <a href="#" class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="ai ai-arxiv"></i></span>
+                  <span>arXiv</span>
+                </a>
+              </span>
+
+              <span class="link-block">
+                <a href="https://github.com/facebookresearch/PAHF" class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="fab fa-github"></i></span>
+                  <span>Code</span>
+                </a>
+              </span>
+
+              <!-- <span class="link-block">
+                <a href="#" class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="fas fa-database"></i></span>
+                  <span>Benchmarks</span>
+                </a>
+              </span> -->
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>
+            Modern AI agents are powerful but often fail to align with the idiosyncratic, evolving preferences of individual users. Prior approaches typically rely on static datasets, either training implicit preference models on interaction history or encoding explicit user profiles in external memory. However, these approaches struggle with new users and with preferences that change over time.
+          </p>
+          <p>
+            We introduce <strong>Personalized Agents from Human Feedback (PAHF)</strong>, a framework for continual personalization in which agents learn online from live interaction using explicit per-user memory. PAHF operationalizes a three-step loop: (1) pre-action questions to resolve ambiguity under partial observability, (2) action execution guided by stored preferences, and (3) post-action feedback to update its memory when user preferences shift.
+          </p>
+          <p>
+            We evaluate PAHF using a four-phase protocol across embodied manipulation and online shopping to measure initial learning and adaptation to preference drift. Theoretical and empirical results confirm that combining explicit memory with dual feedback is critical: PAHF consistently outperforms baselines, minimizing initial errors and enabling rapid recovery from non-stationary preferences.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FIG 1: Day 1/2/3 (img2) -->
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="figure-card">
+      <img src="./static/images/img2.jpeg" alt="Day 1/2/3 preference learning" style="width:100%; height:auto;">
+      <p class="figcap">Learn initial preference → Learn context-dependent preferences → Adapt to preference shifts</p>
+    </div>
+  </div>
+</section>
+
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-one">
+
+        <h2 class="title is-3">Personalized Agent from Human Feedback</h2>
+
+        <p class="tight-lead">
+          Explicit per-user memory with two feedback channels: <b>pre-action clarification</b> and <b>post-action correction</b>.
+        </p>
+
+        <div style="height: 2.0rem;"></div>
+
+        <div class="columns is-variable is-5 is-multiline">
+          <div class="column is-one-third">
+            <div class="card card-lite">
+              <div class="card-content">
+                <p class="title is-5"><i class="fas fa-question-circle" style="margin-right:.4rem;"></i>Pre-action Interaction</p>
+                <p class="content" style="font-size: 1.02rem;">
+                  Ask if preference ambiguous
+                </p>
+                <div style="margin-top: 0.1rem; margin-bottom: 0.0rem;">
+                  <img src="./static/images/s1.png" alt="Pre-action" style="width:100%; height:auto; border-radius:8px;">
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="column is-one-third">
+            <div class="card card-lite">
+              <div class="card-content">
+                <p class="title is-5"><i class="fas fa-play-circle" style="margin-right:.4rem;"></i>Action Execution</p>
+                <p class="content" style="font-size: 1.02rem;">
+                  Act using retrieved memory
+                </p>
+                <div style="margin-top: 0.1rem; margin-bottom: 0.0rem;">
+                  <img src="./static/images/s2.png" alt="Act" style="width:100%; height:auto; border-radius:8px;">
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="column is-one-third">
+            <div class="card card-lite">
+              <div class="card-content">
+                <p class="title is-5"><i class="fas fa-sync-alt" style="margin-right:.4rem;"></i>Post-action Correction</p>
+                <p class="content" style="font-size: 1.02rem;">
+                  Use feedback to correct and refresh stale memory.
+                </p>
+                <div style="margin-top: 0.2rem; margin-bottom: 0.0rem;">
+                  <img src="./static/images/s3.png" alt="Post-action" style="width:100%; height:auto; border-radius:8px;">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="height: 1.0rem;"></div>
+
+
+        <p class="tight-lead">
+        Our framework enables <strong>continual personalization</strong> by leveraging online user feedback to dynamically read and write to memory, ensuring the agent adapts to evolving preferences.
+        </p>
+
+        <div style="height: 2.0rem;"></div>
+
+        <div class="figure-card">
+          <img src="./static/images/teaser.jpeg" alt="PAHF loop figure" style="width:100%; height:auto;">
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EVALUATION (slightly lighter) -->
+<section class="section alt">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-one">
+
+        <h2 class="title is-3">Evaluation</h2>
+
+        <div class="columns is-variable is-6">
+          <div class="column">
+            <div class="card card-lite">
+              <div class="card-content">
+                <p class="title is-5"><i class="fas fa-robot" style="margin-right:.4rem;"></i>Embodied manipulation</p>
+                <p class="content" style="font-size: 1.02rem;">
+                  Home/office tasks with contextual preferences.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="column">
+            <div class="card card-lite">
+              <div class="card-content">
+                <p class="title is-5"><i class="fas fa-shopping-cart" style="margin-right:.4rem;"></i>Online shopping</p>
+                <p class="content" style="font-size: 1.02rem;">
+                  Multi-constraint product selection.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="height: .9rem;"></div>
+
+        <div class="columns is-variable is-2 is-mobile is-multiline">
+          
+          <div class="column is-half-mobile is-one-quarter-desktop">
+            <div class="card card-lite has-text-centered" style="padding: 1rem 0.5rem; background: #fff;">
+              <p class="pill" style="margin-bottom:0.5rem; background:#effaf3; color:#257942; border-color:#c3e6cb;">Training</p>
+              <p style="font-weight:700; font-size:1.1rem;">Phase 1</p>
+              <p style="font-size:0.95rem; color:#555;">Initial Learning</p>
+            </div>
+          </div>
+
+          <div class="column is-half-mobile is-one-quarter-desktop">
+            <div class="card card-lite has-text-centered" style="padding: 1rem 0.5rem; background: #fff;">
+              <p class="pill" style="margin-bottom:0.5rem; background:#fff8e1; color:#946c00; border-color:#ffeeba;">Testing</p>
+              <p style="font-weight:700; font-size:1.1rem;">Phase 2</p>
+              <p style="font-size:0.95rem; color:#555;">Initial Personalization</p>
+            </div>
+          </div>
+
+          <div class="column is-half-mobile is-one-quarter-desktop">
+             <div class="card card-lite has-text-centered" style="padding: 1rem 0.5rem; background: #fff;">
+              <p class="pill" style="margin-bottom:0.5rem; background:#effaf3; color:#257942; border-color:#c3e6cb;">Training</p>
+              <p style="font-weight:700; font-size:1.1rem;">Phase 3</p>
+              <p style="font-size:0.95rem; color:#555;">Adaptation to Drift</p>
+            </div>
+          </div>
+
+          <div class="column is-half-mobile is-one-quarter-desktop">
+             <div class="card card-lite has-text-centered" style="padding: 1rem 0.5rem; background: #fff;">
+              <p class="pill" style="margin-bottom:0.5rem; background:#fff8e1; color:#946c00; border-color:#ffeeba;">Testing</p>
+              <p style="font-weight:700; font-size:1.1rem;">Phase 4</p>
+              <p style="font-size:0.95rem; color:#555;">Adapted Personalization</p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-one">
+
+        <h2 class="title is-3">Results</h2>
+
+        <div class="columns is-variable is-6">
+          <div class="column">
+            <div class="figure-card">
+              <img src="./static/images/plots.png" alt="Embodied results" style="width:100%; height:auto;">
+              <p class="figcap">Learning curves for initial preference learning (Phase 1) and adaptation to preference shifts (Phase 3).</p>
+            </div>
+          </div>
+        </div>
+
+        <div style="height: 1rem;"></div>
+
+      </div>
+      
+    </div>
+    
+    <div class="card card-lite">
+      <div class="card-content">
+        <p class="title is-5">Test phase success rates</p>
+        <div class="table-container">
+          <table class="table is-striped is-fullwidth">
+            <thead>
+              <tr>
+                <th></th>
+                <th colspan="2">Embodied</th>
+                <th colspan="2">Shopping</th>
+              </tr>
+              <tr>
+                <th>Method</th>
+                <th>Phase 2</th>
+                <th>Phase 4</th>
+                <th>Phase 2</th>
+                <th>Phase 4</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>No memory</td>
+                <td>32.3±0.4</td>
+                <td>44.8±0.5</td>
+                <td>27.8±0.2</td>
+                <td>27.0±0.4</td>
+              </tr>
+              <tr>
+                <td>Pre-action only</td>
+                <td>54.1±1.1</td>
+                <td>35.7±1.0</td>
+                <td>34.4±0.5</td>
+                <td>56.0±0.7</td>
+              </tr>
+              <tr>
+                <td>Post-action only</td>
+                <td>67.9±1.5</td>
+                <td>68.3±1.2</td>
+                <td>38.9±0.5</td>
+                <td>66.9±0.8</td>
+              </tr>
+              <tr>
+                <td><b>PAHF (pre+post)</b></td>
+                <td><b>70.5±1.7</b></td>
+                <td><b>68.8±1.3</b></td>
+                <td><b>41.3±0.8</b></td>
+                <td><b>70.3±1.1</b></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  <div style="height: 0.75rem;"></div>
+
+  
+  <div class="box mt-5" style="border-left: 5px solid #3298dc;">
+    <h3 class="title is-5 is-spaced">Takeaways</h3>
+    
+    <ul style="list-style: none; margin-left: 0;">
+      <li style="margin-bottom: 0.8rem; display: flex; align-items: start;">
+        <span style="color: #3298dc; margin-right: 0.75em; font-weight: bold;">✓</span>
+        <span><b>Pre-action feedback</b> reduces initial personalization error.</span>
+      </li>
+      <li style="margin-bottom: 0.8rem; display: flex; align-items: start;">
+        <span style="color: #f14668; margin-right: 0.75em; font-weight: bold;">✕</span>
+        <span><b>Pre-action feedback alone</b> fails when preferences change.</span>
+      </li>
+      <li style="margin-bottom: 0.8rem; display: flex; align-items: start;">
+        <span style="color: #3298dc; margin-right: 0.75em; font-weight: bold;">✓</span>
+        <span><b>Post-action feedback</b> enables fast adaptation to preference shifts.</span>
+      </li>
+      <li style="margin-bottom: 0.8rem; display: flex; align-items: start;">
+        <span style="color: #f14668; margin-right: 0.75em; font-weight: bold; min-width: 20px;">✕</span>
+        <span><b>Post-action feedback alone</b> can cause significant initial error.</span>
+      </li>
+      <li style="display: flex; align-items: start;">
+        <span style="color: #3298dc; margin-right: 0.75em; font-weight: bold;">✓</span>
+        <span><b>PAHF combines strength</b> of both feedback channels.</span>
+      </li>
+    </ul>
+  </div>
+  
+</section>
+
+<!-- BibTeX -->
+<section class="section alt" id="BibTeX">
+  <div class="container is-max-desktop content">
+    <h2 class="title is-5">BibTeX</h2>
+    <pre><code>TO BE ADDED</code></pre>
+  </div>
+</section>
+
+<footer class="footer" style="padding-bottom: 1.5em; padding-top: 1.5em;">
+  <div class="container">
+    <div class="content has-text-centered">
+      <span>Website template based on <a href="https://nerfies.github.io">Nerfies</a></span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
+
