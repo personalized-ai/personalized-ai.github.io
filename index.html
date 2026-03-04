@@ -149,7 +149,7 @@
             Modern AI agents are powerful but often fail to align with the idiosyncratic, evolving preferences of individual users. Prior approaches typically rely on static datasets, either training implicit preference models on interaction history or encoding explicit user profiles in external memory. However, these approaches struggle with new users and with preferences that change over time.
           </p>
           <p>
-            We introduce <strong>Personalized Agents from Human Feedback (PAHF)</strong>, a framework for continual personalization in which agents learn online from live interaction using explicit per-user memory. PAHF operationalizes a three-step loop: (1) pre-action questions to resolve ambiguity under partial observability, (2) action execution guided by stored preferences, and (3) post-action feedback to update its memory when user preferences shift.
+            We introduce <strong>Personalized Agents from Human Feedback (PAHF)</strong>, a framework for continual personalization in which agents learn online from live interaction using explicit per-user memory. PAHF operationalizes a three-step loop: (1) seeking pre-action clarification to resolve ambiguity, (2) grounding actions in preferences retrieved from memory, and (3) integrating post-action feedback to update memory when preferences drift.
           </p>
           <p>
             We evaluate PAHF using a four-phase protocol across embodied manipulation and online shopping to measure initial learning and adaptation to preference drift. Theoretical and empirical results confirm that combining explicit memory with dual feedback is critical: PAHF consistently outperforms baselines, minimizing initial errors and enabling rapid recovery from non-stationary preferences.
@@ -415,11 +415,11 @@
         <span><b>Post-action feedback</b> enables fast adaptation to preference shifts.</span>
       </li>
       <li style="margin-bottom: 0.8rem; display: flex; align-items: start;">
-        <span style="color: #f14668; margin-right: 0.75em; font-weight: bold; min-width: 20px;">✕</span>
+        <span style="color: #f14668; margin-right: 0.75em; font-weight: bold">✕</span>
         <span><b>Post-action feedback alone</b> can cause significant initial error.</span>
       </li>
       <li style="display: flex; align-items: start;">
-        <span style="color: #3298dc; margin-right: 0.75em; font-weight: bold;">✓</span>
+        <span style="color: #07a807; margin-right: 0.75em; font-weight: bold;">✓</span>
         <span><b>PAHF combines strength</b> of both feedback channels.</span>
       </li>
     </ul>
